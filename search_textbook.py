@@ -4,24 +4,20 @@ import json
 import ollama
 import numpy as np
 
-# Load saved textbook chunks and embeddings
 data_path = Path(
     r"C:\RAG _PROJECT\BookBuddy\data\extracted\embeddings.json"
 )
 
 chunks = json.loads(data_path.read_text(encoding="utf-8"))
 
-# Ask a question
 question = input("Ask a textbook question: ")
 
-# Convert the question into an embedding
 response = ollama.embeddings(
     model="nomic-embed-text",
     prompt=question
 )
 question_vector = np.array(response["embedding"])
 
-# Compare question with every textbook chunk
 for chunk in chunks:
     chunk_vector = np.array(chunk["embedding"])
 
@@ -32,14 +28,12 @@ for chunk in chunks:
 
     chunk["similarity"] = float(similarity)
 
-# Sort from most similar to least similar
 results = sorted(
     chunks,
     key=lambda chunk: chunk["similarity"],
     reverse=True
 )
 
-# Display the top 3 matching passages
 print("\nMost relevant textbook passages:\n")
 
 for result in results[:3]:
