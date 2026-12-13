@@ -287,10 +287,3 @@ ollama pull nomic-embed-text
 - **Full-Stack AI Application Design:** Built a cohesive, user-focused educational tool combining document viewing, note management, and AI assistance.
 
 ---
-
-## Author
-
-**[Your Name]**  
-- **GitHub:** [github.com/your-username](https://github.com/your-username)  
-- **LinkedIn:** [linkedin.com/in/your-profile](https://linkedin.com/in/your-profile)  
-- **Email:** your.email@example.com
