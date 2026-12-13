@@ -1,12 +1,9 @@
 
 import ollama
 
-# Take one sample textbook passage
 text = """
 Plants need sunlight to prepare their food.
 """
-
-# Convert the passage into an embedding vector
 response = ollama.embeddings(
     model="nomic-embed-text",
     prompt=text
