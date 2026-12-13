@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.tmp
+.env
+data/raw/
+data/extracted/
+data/notes/
