@@ -4,21 +4,17 @@ import json
 import numpy as np
 import ollama
 
-# Load textbook chunks and embeddings
 data_path = Path("data/extracted/embeddings.json")
 chunks = json.loads(data_path.read_text(encoding="utf-8"))
 
-# Get the student's question
 question = input("Ask BookBuddy: ")
 
-# Convert the question into an embedding
 response = ollama.embeddings(
     model="nomic-embed-text",
     prompt=question
 )
 question_vector = np.array(response["embedding"])
 
-# Find the three most relevant chunks
 for chunk in chunks:
     vector = np.array(chunk["embedding"])
 
@@ -33,13 +29,11 @@ results = sorted(
     reverse=True
 )[:3]
 
-# Build context from textbook passages
 context = "\n\n".join(
     f"Source: {item['source']}, Page: {item['page']}\n{item['text']}"
     for item in results
 )
 
-# Generate an answer using the local Qwen model
 prompt = f"""
 You are BookBuddy, an assistant for school students.
 Answer in simple language using only the textbook context.
